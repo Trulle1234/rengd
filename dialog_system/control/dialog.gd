@@ -27,7 +27,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func output_text(message, speaker: DialogCharacter = null, anim = null, anim_speed = 20):
 	name_label.text = speaker.colored_name if speaker else ""
 	text = message
-		
+	
+	DialogManager.speech_history.append([name_label.text, message])
+	
 	dialog_anims.speed_scale = 1
 	dialog_anims.play("RESET")
 	dialog_anims.advance(0)

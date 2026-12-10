@@ -4,6 +4,7 @@ class_name DialogScene
 var sprites = {}
 var audios = {}
 var variables = {}
+var labels = {}
 
 var default_bg_anim
 var default_bg_anim_speed
@@ -40,6 +41,15 @@ func play_sound(audio, volume = 0, pitch = 1):
 		audio_to_play = audios[audio]
 	
 	DialogManager.enqueue(DialogManager.play_sound.bind(audio_to_play, volume, pitch))
+
+func label(label_name, callback: Callable):
+	labels[label_name] = callback
+
+func jump(label_name):
+	DialogManager.enqueue(func():
+		DialogManager.commands.clear()
+		DialogManager.insert_commands(labels[label_name])
+	)
 
 # opens a choice menue and returns the index of the selected choice
 func choice(options, callback: Callable = Callable()):
@@ -107,5 +117,8 @@ func set_def_bg_anim(animation, speed = 1):
 	default_bg_anim_speed = speed
 
 # runs the dialog managers play func
-func play():
+func play(start_label = null):
+	if start_label != null:
+		jump(start_label)
+	
 	DialogManager.play()

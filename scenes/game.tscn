@@ -330,5 +330,7 @@ script = ExtResource("7_ir15t")
 [node name="Audio" type="Node" parent="." unique_id=1180296552]
 script = ExtResource("8_ca42v")
 
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=33814879]
+
 [node name="DialogTest" type="Node" parent="." unique_id=1301838731]
 script = ExtResource("9_rysoc")

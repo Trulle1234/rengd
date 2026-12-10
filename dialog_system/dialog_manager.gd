@@ -21,6 +21,8 @@ var insert_index = -1
 var all_characters = []
 var commands = []
 
+var speech_history = []
+
 var def_anim = null
 var def_anim_speed = 1
 
@@ -42,8 +44,8 @@ func play():
 	if playing:
 		return
 	
-	await get_tree().process_frame
 	playing = true
+	await get_tree().process_frame
 	
 	while not commands.is_empty():
 		var command = commands.pop_front()
@@ -105,3 +107,11 @@ func advance():
 	if speaking:
 		speaking = false
 		advanced.emit()
+
+func print_history():
+	var text = ""
+	
+	for speech in speech_history:
+		text += speech[0] + "\n" + speech[1] + "\n\n"
+	
+	print_rich(text)
