@@ -7,7 +7,6 @@ func _ready() -> void:
 	
 	godette.say("Hello and welcome to Ren'GD!")
 	godette.say("Hello and welcome to Ren'GD!")
-	godette.say("Hello and welcome to Ren'GD!")
 	
 	scene.play()
 	
