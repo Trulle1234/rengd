@@ -6,7 +6,7 @@ func _ready() -> void:
 	scene.set_def_anim("typewriter", 50)
 	
 	godette.say("Hello and welcome to Ren'GD!")
-	godette.say("Hello and welcome to Ren'GD!")
+	godette.say("You can find this test dialog in [code]dialog_test.gd[/code]")
 	
 	scene.play()
 	

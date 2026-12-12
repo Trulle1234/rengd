@@ -19,8 +19,9 @@ func set_texture(texture, pos, on_shelf = false, clear = true):
 	
 	var slot = c_texs[pos]
 	
-	slot.position.y = 93 if on_shelf else 318
 	slot.texture = texture
+	slot.offset_top = -330 if on_shelf else -105
+	slot.offset_bottom = 0 if on_shelf else 225
 	
 	slot.show()
 
