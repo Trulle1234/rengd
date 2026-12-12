@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://7xst21kgdqm7"]
 
 [ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://assets/icon.svg" id="1_0tnpc"]
-[ext_resource type="Texture2D" uid="uid://c0ujwhucg08mr" path="res://assets/warehouse_outside.jpg" id="1_vtaks"]
 [ext_resource type="Script" uid="uid://ce72nq7alvgun" path="res://dialog_system/control/background.gd" id="2_vtaks"]
 [ext_resource type="Shader" uid="uid://tl15pwt7n5li" path="res://assets/blur.gdshader" id="3_kvpfn"]
 [ext_resource type="Script" uid="uid://3icfv0tnt3h6" path="res://dialog_system/control/textures.gd" id="4_dinhu"]
@@ -157,7 +156,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_vtaks")
+texture = ExtResource("1_0tnpc")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_vtaks")
@@ -204,7 +203,6 @@ size_flags_vertical = 3
 script = ExtResource("4_dinhu")
 
 [node name="CharacterTex1" type="TextureRect" parent="Layout/CharactersTextures" unique_id=1386096473]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -218,7 +216,6 @@ texture = ExtResource("1_0tnpc")
 stretch_mode = 5
 
 [node name="CharacterTex2" type="TextureRect" parent="Layout/CharactersTextures" unique_id=2063461668]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -235,7 +232,6 @@ texture = ExtResource("1_0tnpc")
 stretch_mode = 5
 
 [node name="CharacterTex3" type="TextureRect" parent="Layout/CharactersTextures" unique_id=659423490]
-visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
