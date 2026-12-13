@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://tl15pwt7n5li" path="res://assets/blur.gdshader" id="3_kvpfn"]
 [ext_resource type="Script" uid="uid://3icfv0tnt3h6" path="res://dialog_system/control/textures.gd" id="4_dinhu"]
 [ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="5_kvuet"]
-[ext_resource type="Script" uid="uid://nyhmv57ynknm" path="res://dialog_system/control/dialog.gd" id="6_trtic"]
+[ext_resource type="Script" uid="uid://nyhmv57ynknm" path="res://dialog_system/control/speech.gd" id="6_trtic"]
 [ext_resource type="Script" uid="uid://6kqnb2td1fxs" path="res://dialog_system/control/choice.gd" id="7_ir15t"]
 [ext_resource type="Script" uid="uid://i1vvhidchf0i" path="res://dialog_system/control/audio.gd" id="8_ca42v"]
 [ext_resource type="Script" uid="uid://c1j32vt85wpf7" path="res://dialog.gd" id="9_rysoc"]
@@ -157,7 +157,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_0tnpc")
-expand_mode = 1
+expand_mode = 3
 stretch_mode = 5
 script = ExtResource("2_vtaks")
 

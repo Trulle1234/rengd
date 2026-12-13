@@ -1,0 +1,337 @@
+[gd_scene format=3 uid="uid://7xst21kgdqm7"]
+
+[ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://assets/icon.svg" id="1_0tnpc"]
+[ext_resource type="Script" uid="uid://ce72nq7alvgun" path="res://dialog_system/control/background.gd" id="2_vtaks"]
+[ext_resource type="Shader" uid="uid://tl15pwt7n5li" path="res://assets/blur.gdshader" id="3_kvpfn"]
+[ext_resource type="Script" uid="uid://3icfv0tnt3h6" path="res://dialog_system/control/textures.gd" id="4_dinhu"]
+[ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="5_kvuet"]
+[ext_resource type="Script" uid="uid://nyhmv57ynknm" path="res://dialog_system/control/speech.gd" id="6_trtic"]
+[ext_resource type="Script" uid="uid://6kqnb2td1fxs" path="res://dialog_system/control/choice.gd" id="7_ir15t"]
+[ext_resource type="Script" uid="uid://i1vvhidchf0i" path="res://dialog_system/control/audio.gd" id="8_ca42v"]
+[ext_resource type="Script" uid="uid://c1j32vt85wpf7" path="res://dialog.gd" id="9_rysoc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eow3j"]
+shader = ExtResource("3_kvpfn")
+shader_parameter/blur_amount = 4.30000020425
+
+[sub_resource type="Animation" id="Animation_hve3p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mfdv2"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.65, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BackgroundTex")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"mark_swap"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iotsf"]
+_data = {
+&"RESET": SubResource("Animation_hve3p"),
+&"fade": SubResource("Animation_mfdv2")
+}
+
+[sub_resource type="Gradient" id="Gradient_y61vb"]
+offsets = PackedFloat32Array(0, 0.08, 0.92, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lu33j"]
+gradient = SubResource("Gradient_y61vb")
+width = 512
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_feb5d"]
+content_margin_left = 75.0
+content_margin_top = 14.0
+content_margin_right = 0.0
+
+[sub_resource type="Animation" id="Animation_j5wjh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Layout/DialogSystem/DialogBox/DialogLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_vef74"]
+resource_name = "typewriter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Layout/DialogSystem/DialogBox/DialogLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hve3p"]
+_data = {
+&"RESET": SubResource("Animation_j5wjh"),
+&"typewriter": SubResource("Animation_vef74")
+}
+
+[node name="Game" type="Control" unique_id=1816121335]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BGSubViewportContainer" type="SubViewportContainer" parent="." unique_id=100908143]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="BGSubViewportContainer" unique_id=195379554]
+disable_3d = true
+handle_input_locally = false
+gui_disable_input = true
+positional_shadow_atlas_size = 0
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Background" type="Control" parent="BGSubViewportContainer/SubViewport" unique_id=433423590]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundTex" type="TextureRect" parent="BGSubViewportContainer/SubViewport/Background" unique_id=681678745]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0tnpc")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("2_vtaks")
+
+[node name="Blur" type="ColorRect" parent="BGSubViewportContainer/SubViewport/Background" unique_id=259029395]
+z_index = -2
+material = SubResource("ShaderMaterial_eow3j")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundBlured" type="TextureRect" parent="BGSubViewportContainer/SubViewport/Background/Blur" unique_id=210663142]
+unique_name_in_owner = true
+z_index = -3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0tnpc")
+stretch_mode = 6
+
+[node name="BGAnimationPlayer" type="AnimationPlayer" parent="BGSubViewportContainer/SubViewport/Background" unique_id=2018303428]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_iotsf")
+
+[node name="Layout" type="VBoxContainer" parent="." unique_id=554785063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="CharactersTextures" type="Control" parent="Layout" unique_id=1959248747]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("4_dinhu")
+
+[node name="CharacterTex1" type="TextureRect" parent="Layout/CharactersTextures" unique_id=1386096473]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -105.0
+offset_right = 378.0
+offset_bottom = 225.0
+grow_vertical = 0
+texture = ExtResource("1_0tnpc")
+stretch_mode = 5
+
+[node name="CharacterTex2" type="TextureRect" parent="Layout/CharactersTextures" unique_id=2063461668]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -105.0
+offset_right = 165.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_0tnpc")
+stretch_mode = 5
+
+[node name="CharacterTex3" type="TextureRect" parent="Layout/CharactersTextures" unique_id=659423490]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -378.0
+offset_top = -105.0
+offset_right = -48.0
+offset_bottom = 225.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("1_0tnpc")
+stretch_mode = 5
+
+[node name="DialogSystem" type="Control" parent="Layout" unique_id=1150911776]
+custom_minimum_size = Vector2(0, 225)
+layout_mode = 2
+
+[node name="DialogBox" type="Control" parent="Layout/DialogSystem" unique_id=1671720394]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Layout/DialogSystem/DialogBox" unique_id=1165383100]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 61.0
+grow_horizontal = 2
+texture = SubResource("GradientTexture1D_lu33j")
+
+[node name="NameLabel" type="RichTextLabel" parent="Layout/DialogSystem/DialogBox" unique_id=1112402114]
+unique_name_in_owner = true
+z_index = 99
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme = ExtResource("5_kvuet")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_feb5d")
+bbcode_enabled = true
+text = "Name"
+scroll_active = false
+
+[node name="DialogLabel" type="RichTextLabel" parent="Layout/DialogSystem/DialogBox" unique_id=1961108017]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_kvuet")
+bbcode_enabled = true
+text = "Message"
+scroll_active = false
+scroll_following_visible_characters = true
+visible_characters_behavior = 1
+script = ExtResource("6_trtic")
+
+[node name="DialogAnimationPlayer" type="AnimationPlayer" parent="Layout/DialogSystem" unique_id=1130070596]
+unique_name_in_owner = true
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_hve3p")
+
+[node name="ChoicePopup" type="VBoxContainer" parent="." unique_id=959915678]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_top = -217.0
+offset_right = 285.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_kvuet")
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("7_ir15t")
+
+[node name="Audio" type="Node" parent="." unique_id=1180296552]
+script = ExtResource("8_ca42v")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=33814879]
+
+[node name="DialogTest" type="Node" parent="." unique_id=1301838731]
+script = ExtResource("9_rysoc")
