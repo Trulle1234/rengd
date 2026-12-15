@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://caebqd4avq586" path="res://assets/Roboto-VariableFont_wdth,wght.ttf" id="1_5x3i2"]
 [ext_resource type="FontFile" uid="uid://ujc2xwfp6sbd" path="res://assets/Roboto-Italic-VariableFont_wdth,wght.ttf" id="2_lu33j"]
 [ext_resource type="FontFile" uid="uid://dxksqhluwy2m8" path="res://assets/RobotoMono-VariableFont_wght.ttf" id="2_wl1kw"]
+[ext_resource type="Gradient" uid="uid://b0jb7lj3qhsiv" path="res://assets/dialog_box.tres" id="4_wycmq"]
 
 [sub_resource type="Gradient" id="Gradient_5x3i2"]
 offsets = PackedFloat32Array(0, 0.15, 0.4, 0.6, 0.85, 1)
@@ -91,20 +92,15 @@ variation_embolden = 0.3
 spacing_top = 2
 spacing_bottom = 2
 
-[sub_resource type="Gradient" id="Gradient_y61vb"]
-offsets = PackedFloat32Array(0, 0.08, 0.92, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_hve3p"]
-gradient = SubResource("Gradient_y61vb")
-width = 512
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ny5b1"]
+gradient = ExtResource("4_wycmq")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lu33j"]
 content_margin_left = 105.0
 content_margin_top = 0.0
 content_margin_right = 105.0
 content_margin_bottom = 15.0
-texture = SubResource("GradientTexture1D_hve3p")
+texture = SubResource("GradientTexture1D_ny5b1")
 
 [resource]
 Button/colors/font_color = Color(1, 1, 1, 1)
