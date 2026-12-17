@@ -6,6 +6,7 @@
 offset_right = 664.0
 offset_bottom = 51.0
 theme = ExtResource("1_egkpf")
+placeholder_text = "meow"
 alignment = 1
 context_menu_enabled = false
 emoji_menu_enabled = false
